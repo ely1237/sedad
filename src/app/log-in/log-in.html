@@ -1,0 +1,90 @@
+<div class="page-wrapper">
+    <div class="logo-container">
+        <img src="logo.png" alt="Sedad Bank Logo" class="logo">
+    </div>
+    <div class="page-container">
+        <div class="tabs-wrapper">
+            <div class="tab disabled">البنك</div>
+            <div class="tab active">المحفظة</div>
+        </div>
+        <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+        <div class="phone-center">
+            <div class="input-wrapper">
+                <svg class="input-icon" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="#B8974A" stroke-width="1.6"/>
+                    <circle cx="12" cy="10" r="3" stroke="#B8974A" stroke-width="1.6"/>
+                    <path d="M6.5 18C7.4 15.6 9.5 14 12 14C14.5 14 16.6 15.6 17.5 18"
+                        stroke="#B8974A" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input 
+                    type="tel"
+                    class="phone-input"
+                    placeholder="رقم الهاتف"
+                    maxlength="8"
+                    [(ngModel)]="phoneNumber"
+                    (input)="onPhoneInput($event)"
+                >
+            </div>
+        </div>
+        <div class="otp-boxes">
+            <input type="password" 
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   class="otp-box" 
+                   maxlength="1" 
+                   #digitInput 
+                   (input)="onDigitInput($event, 0)" 
+                   (keydown)="onDigitKeydown($event, 0)" 
+                   (paste)="onDigitPaste($event, 0)" 
+                   (focus)="onDigitFocus($event)">
+            <input type="password" 
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   class="otp-box" 
+                   maxlength="1" 
+                   #digitInput 
+                   (input)="onDigitInput($event, 1)" 
+                   (keydown)="onDigitKeydown($event, 1)" 
+                   (paste)="onDigitPaste($event, 1)" 
+                   (focus)="onDigitFocus($event)">
+            <input type="password" 
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   class="otp-box" 
+                   maxlength="1" 
+                   #digitInput 
+                   (input)="onDigitInput($event, 2)" 
+                   (keydown)="onDigitKeydown($event, 2)" 
+                   (paste)="onDigitPaste($event, 2)" 
+                   (focus)="onDigitFocus($event)">
+            <input type="password" 
+                   inputmode="numeric"
+                   pattern="[0-9]*"
+                   class="otp-box" 
+                   maxlength="1" 
+                   #digitInput 
+                   (input)="onDigitInput($event, 3)" 
+                   (keydown)="onDigitKeydown($event, 3)" 
+                   (paste)="onDigitPaste($event, 3)" 
+                   (focus)="onDigitFocus($event)">
+        </div>
+        <button class="submit-btn" (click)="onSubmit()" [disabled]="isLoading">
+            تسجيل الدخول
+        </button>
+        <p class="forgot-password" (click)="forgetpassword()">هل نسيت كلمة المرور؟</p>
+    </div>
+    <footer class="page-footer">
+        <p class="register-link">
+            مستخدم جديد ؟ <span class="link-text" (click)="register()">سجل الآن</span>
+        </p>
+        <button class="contact-btn" type="button">
+            جهات الاتصال
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" width="20" height="16" rx="2" stroke="#1b1b1b" stroke-width="1.8"/>
+                <path d="M3 6L12 13L21 6" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </footer>
+</div>
